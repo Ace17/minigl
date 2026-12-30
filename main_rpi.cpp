@@ -27,7 +27,7 @@ enum { attrib_position };
 
 void safeGl(const char* call, const char* path, int line)
 {
-  auto err = glGetError();
+  GLenum err = glGetError();
   if(err)
   {
     fprintf(stderr, "[%s:%d] %s returned %d\n", path, line, call, err);
@@ -40,7 +40,7 @@ void safeGl(const char* call, const char* path, int line)
 
 int createShader(int type, const char* code)
 {
-  auto vs = glCreateShader(type);
+  GLuint vs = glCreateShader(type);
 
   SAFEGL(glShaderSource(vs, 1, &code, nullptr));
   SAFEGL(glCompileShader(vs));
@@ -60,15 +60,15 @@ int main()
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 2);
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
 
-  auto window = SDL_CreateWindow("Minimal", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN);
+  SDL_Window* window = SDL_CreateWindow("Minimal", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN);
   assert(window);
-  auto context = SDL_GL_CreateContext(window);
+  SDL_GLContext context = SDL_GL_CreateContext(window);
   assert(context);
 
-  auto vs = createShader(GL_VERTEX_SHADER, vertex_shader);
-  auto fs = createShader(GL_FRAGMENT_SHADER, fragment_shader);
+  GLuint vs = createShader(GL_VERTEX_SHADER, vertex_shader);
+  GLuint fs = createShader(GL_FRAGMENT_SHADER, fragment_shader);
 
-  auto program = glCreateProgram();
+  GLuint program = glCreateProgram();
   SAFEGL(glAttachShader(program, vs));
   SAFEGL(glAttachShader(program, fs));
 

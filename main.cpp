@@ -28,7 +28,7 @@ enum { attrib_position };
 
 int createShader(int type, const char* code)
 {
-  auto vs = glCreateShader(type);
+  GLuint vs = glCreateShader(type);
 
   glShaderSource(vs, 1, &code, nullptr);
   glCompileShader(vs);
@@ -39,7 +39,7 @@ int createShader(int type, const char* code)
   return vs;
 }
 
-int main(int argc, char* argv[])
+int main()
 {
   SDL_Init(SDL_INIT_VIDEO);
   SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
@@ -48,17 +48,17 @@ int main(int argc, char* argv[])
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 2);
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
 
-  auto window = SDL_CreateWindow("Minimal", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN);
-  auto context = SDL_GL_CreateContext(window);
+  SDL_Window* window = SDL_CreateWindow("Minimal", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN);
+  SDL_GLContext context = SDL_GL_CreateContext(window);
 
   GLuint vao;
   glGenVertexArrays(1, &vao);
   glBindVertexArray(vao);
 
-  auto vs = createShader(GL_VERTEX_SHADER, vertex_shader);
-  auto fs = createShader(GL_FRAGMENT_SHADER, fragment_shader);
+  GLuint vs = createShader(GL_VERTEX_SHADER, vertex_shader);
+  GLuint fs = createShader(GL_FRAGMENT_SHADER, fragment_shader);
 
-  auto program = glCreateProgram();
+  GLuint program = glCreateProgram();
   glAttachShader(program, vs);
   glAttachShader(program, fs);
 
